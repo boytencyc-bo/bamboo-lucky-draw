@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c35">
+  <title>好運籤所｜活動抽籤工作台</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="./" aria-label="好運籤所首頁"><span class="brand-mark" aria-hidden="true">籤</span><span>好運籤所<small>活動抽籤工作台</small></span></a><span class="header-note">讓每一份期待，都有公平的機會。</span><span class="local-badge"><span></span> 本機處理</span></header>
+  <main>
+    <div id="setup-view">
+      <section class="intro"><div><p class="intro-kicker">名單就緒，好運登場。</p><h1>準備一場<br>值得期待的抽籤。</h1><p class="intro-copy">把報名表帶進來，配好獎項與資格。<br>剩下的，交給那一刻的好運。</p></div><div class="ticket-illustration" aria-hidden="true"><div class="ticket-label">好 運 入 場 券</div><div class="ticket-flower">✳</div><div class="ticket-bottom">每一位參與者<br>一份平等的期待</div><span class="ticket-no">No. 0001</span></div></section>
+      <nav class="workflow" aria-label="設定流程"><span class="current"><b>1</b> 匯入報名表</span><i></i><span><b>2</b> 設定獎項</span><i></i><span><b>3</b> 開始抽籤</span></nav>
+      <div class="workspace-grid">
+        <div class="editor-column">
+          <section class="panel import-panel" aria-labelledby="import-title">
+            <div class="section-heading"><div><span class="step-index">01</span><h2 id="import-title">帶入參與名單</h2></div><button id="demo" class="text-button">試用範例資料</button></div>
+            <div class="tabs" role="tablist" aria-label="匯入方式"><button id="paste-tab" class="tab active" role="tab" aria-selected="true" aria-controls="paste-panel">貼上表格／匯入檔案</button><button id="url-tab" class="tab" role="tab" aria-selected="false" aria-controls="url-panel" tabindex="-1">貼上 Sheets 連結</button></div>
+            <div id="paste-panel" role="tabpanel" aria-labelledby="paste-tab"><label for="sheet-data">從 Google Sheets 複製整張表格，包含第一列欄位名稱</label><textarea id="sheet-data" rows="7" placeholder="時間戳記　電子郵件地址　真實姓名　聯絡電話…&#10;貼上後，系統會自動辨識 8 個報名欄位。" spellcheck="false"></textarea><div class="import-actions"><label class="file-button" for="csv-file">選擇 CSV／TSV 檔案</label><input id="csv-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" class="visually-hidden"><button id="parse-paste" class="button dark">預覽匯入名單</button></div></div>
+            <div id="url-panel" role="tabpanel" aria-labelledby="url-tab" hidden><label for="sheet-url">Google Sheets 連結</label><input id="sheet-url" type="url" placeholder="https://docs.google.com/spreadsheets/d/…/edit?gid=0"><p class="helper">僅支援公開 CSV 與可公開讀取的試算表。報名表包含聯絡資料時，建議使用貼上或本機檔案，避免為了匯入而公開試算表。</p><button id="fetch-sheet" class="button dark">自動讀取報名欄位</button></div>
+            <details class="field-details"><summary>需要哪些欄位？</summary><ul id="required-fields"></ul><p class="helper">欄位可換順序。保留電話原本的文字格式，避免遺失開頭的 0。</p></details>
+            <div id="preview-area" hidden></div>
+          </section>
+          <section class="panel" aria-labelledby="prize-title"><div class="section-heading"><div><span class="step-index">02</span><h2 id="prize-title">安排獎項與資格</h2></div><button id="add-prize" class="text-button">＋ 新增獎項</button></div><p class="helper">選擇的類別須與報名表一致；「全部類別」讓所有有效報名者參與。每人整場最多中獎一次。</p><div id="prize-list"></div><div class="exclude-block"><label for="exclusions">排除人員<span class="optional">選填</span></label><textarea id="exclusions" rows="2" placeholder="姓名或參與編號，以換行、逗號或頓號分隔"></textarea><p class="helper">相同姓名可能是不同人，建議以參與編號精確排除。</p></div></section>
+          <section class="panel compact"><div class="section-heading"><div><span class="step-index">03</span><h2>保存這份設定</h2></div></div><div class="template-controls"><input id="template-name" aria-label="範本名稱" placeholder="例如：每月讀書會"><button id="save-template" class="button secondary">儲存設定範本</button></div><p class="helper">範本只保存獎項與活動標題，不保存報名名單及聯絡資料。</p><div id="template-list"></div></section>
+        </div>
+        <aside class="summary-column"><section class="summary-panel"><span class="summary-eyebrow">這一場的好運</span><label for="event-title" class="visually-hidden">活動標題</label><input id="event-title" class="event-title" value="一起迎接好運" maxlength="60"><div class="summary-number"><strong id="participant-count">0</strong><span>位參與者已就緒</span></div><dl class="summary-stats"><div><dt>匯入有效人數</dt><dd id="raw-count">0 人</dd></div><div><dt>排除人數</dt><dd id="excluded-count">0 人</dd></div><div><dt>獎項數量</dt><dd id="prize-count">1 項</dd></div><div><dt>預計抽出</dt><dd id="quota-count">1 位</dd></div></dl><div class="rule-note"><span aria-hidden="true">◎</span><p>依報名類別篩選資格<br>整場不重複中獎</p></div><ul id="setup-errors" class="validation-list"></ul><button id="enter-stage" class="button primary full" disabled>進入抽籤舞台 <span aria-hidden="true">↗</span></button><p class="summary-footnote">舞台僅顯示姓名與參與編號</p></section><div class="privacy-box"><h3>聯絡資料，留在幕後。</h3><p>名單在此瀏覽器處理，不上傳至本系統的伺服器。訂閱意願只作為紀錄，不影響抽籤資格。</p><label class="check-label"><input id="persist" type="checkbox"> 在此瀏覽器保存活動與聯絡資料</label><p class="helper">預設關閉；開啟後可重整續抽。共用電腦請保持關閉。</p><button id="clear-local" class="text-button">清除本機活動紀錄</button></div></aside>
+      </div>
+      <section id="participants-section" class="panel participants-panel" hidden><div class="section-heading"><div><h2>報名名單</h2><p class="helper" id="participants-caption"></p></div><label class="check-label"><input id="show-contact" type="checkbox"> 顯示聯絡資料</label></div><div id="participant-table" class="table-wrap" tabindex="0" aria-label="報名名單，可水平捲動"></div></section>
+    </div>
+    <div id="stage-view" hidden><div class="stage-top"><button id="back-setup" class="text-button">← 返回設定</button><span>每位參與者，一份公平的機會</span><button id="fullscreen" class="text-button">全螢幕</button></div><header class="stage-heading"><p id="stage-event" tabindex="-1"></p><h1>好運，輪到誰？</h1></header><div class="stage-grid"><section class="draw-machine"><div class="draw-meta"><span id="current-prize"></span><span id="draw-status" class="status-pill">準備就緒</span></div><p id="stage-category" class="helper"></p><div class="bamboo-machine"><img class="machine-body" src="assets/bamboo-machine.png" alt="綠色竹製拉霸機"><span class="machine-plaque">好運竹籤機</span><div class="name-window" aria-label="姓名拉霸視窗"><div class="reel"><p id="reel-one" aria-hidden="true">好運</p></div><div class="reel center-reel"><p id="rolling-name">準備</p></div><div class="reel"><p id="reel-three" aria-hidden="true">登場</p></div></div><span id="winner-code" class="bamboo-winner-code"></span><button id="lever-button" class="lever-button" aria-label="拉下竹製手柄抽出一位"><img src="assets/bamboo-lever.png" alt="" draggable="false"></button></div><p id="remaining-count" class="remaining"></p><button id="draw-one" class="button primary draw-button">拉下竹柄・抽出一位</button><button id="skip-prize" class="text-button" hidden>略過本獎項剩餘名額</button><p id="draw-feedback" role="status"></p></section><aside class="winner-panel"><div class="section-heading"><h2>幸運名單</h2><span id="won-count" class="small-badge">0 位</span></div><div id="winner-list"></div><div class="export-area"><label class="check-label"><input id="export-contact" type="checkbox"> 匯出時包含聯絡資料</label><button id="export" class="button secondary full" disabled>下載得獎名單 CSV</button></div></aside></div><button id="new-event" class="text-button new-event">結束並建立新活動</button></div>
+  </main>
+  <footer><span>好運籤所</span><p>每一份參與，都值得被好好對待。</p><span>本機活動工作台</span></footer>
+  <div id="notification" class="notification" role="status" aria-live="polite" hidden></div>
+  <dialog id="confirm-dialog"><h2 id="dialog-title"></h2><p id="dialog-message"></p><div class="dialog-actions"><button id="dialog-cancel" class="button secondary">取消</button><button id="dialog-ok" class="button dark">確認</button></div></dialog>
+</body>
+</html>

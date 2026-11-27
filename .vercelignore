@@ -1,0 +1,9 @@
+.git
+.system
+elementary-math-textbook-analysis
+reverse-engineering-analysis
+storybook-creator
+docs/reverse-engineering
+scripts/write_analysis.py
+node_modules
+.env*

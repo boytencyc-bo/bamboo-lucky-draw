@@ -1,0 +1,11 @@
+node_modules/
+*.log
+.env*
+.vercel/
+/public/
+/.system/
+/elementary-math-textbook-analysis/
+/reverse-engineering-analysis/
+/storybook-creator/
+/docs/reverse-engineering/
+/scripts/write_analysis.py

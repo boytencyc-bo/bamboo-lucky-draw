@@ -1,0 +1,12 @@
+{
+  "name": "lucky-draw-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check app.js && node --check core.js && node --check server.mjs"
+  }
+}
