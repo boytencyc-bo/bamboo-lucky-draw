@@ -2,6 +2,22 @@
 
 綠色竹製拉霸抽籤系統。原創竹林底圖、透明機身與獨立拉桿，姓名由程式動態顯示。
 
+## 線上使用
+
+[開啟好運籤所](https://bamboo-lucky-draw-umber.vercel.app/)
+
+GitHub 儲存庫：[boytencyc-bo/bamboo-lucky-draw](https://github.com/boytencyc-bo/bamboo-lucky-draw)。推送 main 分支後由 Vercel 自動建置部署。
+
+## 公開圖片網址
+
+| 素材 | 直接存取 |
+|---|---|
+| 竹林底圖 | [bamboo-background.png](https://bamboo-lucky-draw-umber.vercel.app/assets/bamboo-background.png) |
+| 透明竹製機身 | [bamboo-machine.png](https://bamboo-lucky-draw-umber.vercel.app/assets/bamboo-machine.png) |
+| 透明竹製手柄 | [bamboo-lever.png](https://bamboo-lucky-draw-umber.vercel.app/assets/bamboo-lever.png) |
+
+原始素材與生成提示詞位於本儲存庫的 assets 資料夾。以上網址透過 Vercel 提供靜態圖片；替換同名素材後，快取可能最多保留一天。
+
 ## 啟動
 
 需要已安裝的 Node.js。本專案不需安裝其他套件。
